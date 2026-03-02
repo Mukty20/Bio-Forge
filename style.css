@@ -1,0 +1,292 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f3f3f1;
+  --card: #ffffff;
+  --border: #e4e4e1;
+  --text: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-light: #9a9a9a;
+  --accent: #2b2b2b;
+  --accent-hover: #111;
+  --btn-text: #fff;
+  --bio-bg: #fafaf8;
+  --bio-border: #ebebea;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-main: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 16px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.site-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+/* ── Form ── */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-row.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+input[type="text"],
+select {
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bio-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239a9a9a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+}
+
+input::placeholder {
+  color: var(--text-light);
+}
+
+/* ── Button ── */
+.generate-btn {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 28px;
+  cursor: pointer;
+  align-self: center;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+  margin-top: 4px;
+}
+
+.generate-btn:hover {
+  background: var(--accent-hover);
+}
+
+.generate-btn:active {
+  transform: scale(0.98);
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Results ── */
+.results-section {
+  display: none;
+  margin-top: 36px;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+
+.results-section.visible {
+  display: block;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.results-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.platform-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: #f0f0ee;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}
+
+/* ── Bio Grid ── */
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── Bio Card ── */
+.bio-card {
+  background: var(--bio-bg);
+  border: 1px solid var(--bio-border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.bio-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bio-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-line;
+  flex: 1;
+  min-height: 48px;
+}
+
+.bio-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.copy-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--bio-border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.copy-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.copy-btn.copied {
+  background: #2e7d52;
+  color: #fff;
+  border-color: #2e7d52;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 12.5px;
+  color: var(--text-light);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .card {
+    padding: 22px 18px;
+  }
+
+  .field-row,
+  .field-row.three,
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .generate-btn {
+    width: 100%;
+  }
+}

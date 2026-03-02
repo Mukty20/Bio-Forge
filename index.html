@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioForge – Social Media Bio Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <header class="site-header">
+      <div class="logo">BioForge</div>
+      <p class="tagline">Create clean social media bios in seconds.</p>
+      <p class="sub">Simple bios for real people.</p>
+    </header>
+
+    <main class="card">
+
+      <section class="form-section">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Mukty" maxlength="40" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="platform">Platform</label>
+            <select id="platform">
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="x">X (Twitter)</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row three">
+          <div class="field">
+            <label for="vibe">Vibe</label>
+            <select id="vibe">
+              <option value="cool">Cool</option>
+              <option value="funny">Funny</option>
+              <option value="professional">Professional</option>
+              <option value="minimal">Minimal</option>
+              <option value="tech">Tech</option>
+              <option value="mysterious">Mysterious</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="style">Style</label>
+            <select id="style">
+              <option value="short">Short</option>
+              <option value="medium">Medium</option>
+              <option value="stylish">Stylish</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="emoji">Emoji Level</label>
+            <select id="emoji">
+              <option value="none">None</option>
+              <option value="light">Light</option>
+              <option value="medium">Medium</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">Generate Bio</button>
+      </section>
+
+      <section class="results-section" id="results" aria-live="polite">
+        <div class="results-header">
+          <span class="results-label">Generated Bios</span>
+          <span class="platform-badge" id="platformBadge"></span>
+        </div>
+        <div class="bio-grid" id="bioGrid"></div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>BioForge &mdash; free, no signup needed.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
